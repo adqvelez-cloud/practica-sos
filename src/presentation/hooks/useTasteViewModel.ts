@@ -9,8 +9,10 @@ import { InMemoryTasteRepo } from "../../infraestructure/InMemoryTasteRepo";
 
 import { useEffect, useState } from "react";
 
+// ViewModel que gestiona el estado y la lógica de la interfaz de usuario.
+// Actúa como intermediario entre la capa de presentación y los casos de uso.
 
-
+// Instancias de los casos de uso y el repositorio.
 const repo = new InMemoryTasteRepo()
 const addUseCase = new AddTasteUseCase(repo);
 const getUseCase = new GetTasteUseCase(repo);
@@ -18,17 +20,22 @@ const deleteUseCase = new DeleteTasteUseCase(repo);
 const updateUseCase = new UpdateTasteUseCase(repo);
 
 export const useTasteViewModel = () => {
+  // Estado para almacenar la lista de gustos.
   const [tastes, setTastes] = useState<Taste[]>([])
+  // Estado para los campos del formulario.
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [isFavorite, setIsFavorite] = useState(false);
+  // Estado para gestionar la edición de un gusto.
   const [editingId, setEditingId] = useState<string | null>(null);
 
+  // Carga la lista de gustos al inicializar el componente.
   const loadTastes = async () => {
     const data = await getUseCase.execute();
     setTastes(data);
   }
 
+  // Maneja la adición de un nuevo gusto.
   const handleAdd = async () => {
     try {
       await addUseCase.execute(name, isFavorite, description)
@@ -42,12 +49,14 @@ export const useTasteViewModel = () => {
     }
   }
 
+  // Maneja la eliminación de un gusto.
   const handleDelete = async (id: string) => {
     await deleteUseCase.execute(id)
     await loadTastes();
 
   }
 
+  // Prepara el formulario para editar un gusto existente.
   const handleEdit = async (id: string) => {
     const taste = tastes.find(t => t.id === id);
     if (taste) {
@@ -58,6 +67,7 @@ export const useTasteViewModel = () => {
     }
   }
 
+  // Maneja la actualización de un gusto existente.
   const handleUpdate = async () => {
     try {
       if (editingId) {
@@ -73,6 +83,7 @@ export const useTasteViewModel = () => {
     }
   }
 
+  // Efecto para cargar los gustos al montar el componente.
   useEffect(() => { loadTastes(); }, [])
   return {
     name, setName,
