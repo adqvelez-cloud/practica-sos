@@ -1,10 +1,10 @@
 import { StatusBar } from 'expo-status-bar';
-import { TodoScreen } from './src/presentation/screens/TodoScreen';
+import { TasteScreen } from './src/presentation/screens/TasteScreen';
 
 export default function App() {
   return (
     <>
-      <TodoScreen />
+      <TasteScreen />
       <StatusBar style="dark" />
     </>
   );

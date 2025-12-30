@@ -1,7 +1,7 @@
-import { ITodoRepository } from "../ports/ITodoRepository";
+import { ITasteRepository } from "../ports/ITasteRepository";
 
-export class DeleteTodoUseCase {
-  constructor(private repo: ITodoRepository) { }
+export class DeleteTasteUseCase {
+  constructor(private repo: ITasteRepository) { }
 
   async execute(id: string) {
     return this.repo.delete(id);

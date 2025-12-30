@@ -1,8 +1,8 @@
-import { ITodoRepository } from "../ports/ITodoRepository";
+import { ITasteRepository } from "../ports/ITasteRepository";
 
-export class GetTodoUseCase {
+export class GetTasteUseCase {
 
-  constructor(private repo: ITodoRepository) { }
+  constructor(private repo: ITasteRepository) { }
   async execute() {
     return this.repo.getAll()
   }
